@@ -24,7 +24,7 @@ This module is designed to work seamlessly with [terraform-aws-vpc](https://gith
 
 ### Basic usage with new certificate
 
-\`\`\`hcl
+```hcl
 module "alb" {
   source  = "gebalamariusz/alb/aws"
   version = "~> 1.0"
@@ -57,11 +57,11 @@ module "alb" {
     Project = "my-project"
   }
 }
-\`\`\`
+```
 
 ### Using existing certificate
 
-\`\`\`hcl
+```hcl
 module "alb" {
   source  = "gebalamariusz/alb/aws"
   version = "~> 1.0"
@@ -83,24 +83,24 @@ module "alb" {
 
   default_target_group_key = "app"
 }
-\`\`\`
+```
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| name | Name for the ALB and related resources | \`string\` | n/a | yes |
-| vpc_id | VPC ID where ALB will be deployed | \`string\` | n/a | yes |
-| subnet_ids | List of subnet IDs for ALB | \`list(string)\` | n/a | yes |
-| security_group_ids | List of security group IDs for ALB | \`list(string)\` | n/a | yes |
-| internal | Whether the ALB is internal | \`bool\` | \`false\` | no |
-| create_certificate | Whether to create an ACM certificate | \`bool\` | \`true\` | no |
-| certificate_arn | ARN of existing ACM certificate | \`string\` | \`null\` | no |
-| domain_name | Domain name for ACM certificate | \`string\` | \`null\` | no |
-| target_groups | Map of target group configurations | \`map(object)\` | \`{}\` | no |
-| default_target_group_key | Key of default target group for HTTPS listener | \`string\` | \`null\` | no |
-| environment | Environment name | \`string\` | \`""\` | no |
-| tags | Additional tags for all resources | \`map(string)\` | \`{}\` | no |
+| name | Name for the ALB and related resources | `string` | n/a | yes |
+| vpc_id | VPC ID where ALB will be deployed | `string` | n/a | yes |
+| subnet_ids | List of subnet IDs for ALB | `list(string)` | n/a | yes |
+| security_group_ids | List of security group IDs for ALB | `list(string)` | n/a | yes |
+| internal | Whether the ALB is internal | `bool` | `false` | no |
+| create_certificate | Whether to create an ACM certificate | `bool` | `true` | no |
+| certificate_arn | ARN of existing ACM certificate | `string` | `null` | no |
+| domain_name | Domain name for ACM certificate | `string` | `null` | no |
+| target_groups | Map of target group configurations | `map(object)` | `{}` | no |
+| default_target_group_key | Key of default target group for HTTPS listener | `string` | `null` | no |
+| environment | Environment name | `string` | `""` | no |
+| tags | Additional tags for all resources | `map(string)` | `{}` | no |
 
 ## Outputs
 
@@ -119,9 +119,9 @@ module "alb" {
 
 After applying, get the DNS validation records:
 
-\`\`\`bash
+```bash
 terraform output -json certificate_domain_validation_options
-\`\`\`
+```
 
 Add the CNAME record in your DNS provider, then wait for validation.
 
